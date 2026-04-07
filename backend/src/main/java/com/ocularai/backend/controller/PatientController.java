@@ -32,7 +32,7 @@ public class PatientController {
         return ResponseEntity.ok(new ApiResponse<>(200,"Scan completed",result));
     }
 
-    @GetMapping("/{patientId}history")
+    @GetMapping("/{patientId}/history")
     public ResponseEntity<ApiResponse<List<ScanResultResponse>>> getHostory(@PathVariable String patientId){
         List<ScanResultResponse> history=patientService.getPatientHistory(patientId);
         return ResponseEntity.ok(new ApiResponse<>(200,"History fetched",history));

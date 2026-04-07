@@ -10,6 +10,7 @@ import com.ocularai.backend.repository.PatientRepository;
 import com.ocularai.backend.service.strategy.DiseaseScanner;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.*;
 
 @Service
@@ -33,6 +34,7 @@ public class PatientServiceImpl implements PatientService{
     }
     @Override
     public Patient createPatient(Patient patient) {
+        patient.setRegisteredAt(LocalDateTime.now());
         return patientRepository.save(patient);
     }
 
